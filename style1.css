@@ -1,0 +1,2301 @@
+/* =================================
+  1. RESET & GENERAL
+================================= */
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+html {
+   scroll-behavior: smooth;
+   scroll-snap-type: y mandatory;
+   scroll-padding-top: 0;
+}
+body {
+   font-family: "Arial", sans-serif;
+   background: #fff8fc;
+   color: #dd8ce7;
+   line-height: 1.7;
+   overflow-x: hidden;
+}
+img {
+   max-width: 100%;
+   display: block;
+}
+a {
+   text-decoration: none;
+}
+/* =================================
+  2. HEADER & NAVIGATION
+================================= */
+header {
+    width: 100%;
+    box-sizing: border-box;
+    background: #fff0f7;
+    border: 1px solid #ed8fbd;
+    padding: 10px 20px;
+    border-radius: 15px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* ===== HEADER TITLE ===== */
+header h1 {
+    color: #c2185b;
+    font-size: 30px;
+    margin-bottom: 4px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    background: #d9b4d5;
+    border-radius: 25px;
+}
+
+/* ===== MENU LINKS ===== */
+nav a {
+    flex: 1;
+    display: block;
+    padding: 12px 10px;
+    text-align: center;
+    text-decoration: none;
+
+    color: #c0739f;
+    font-size: 15px;
+    font-weight: bold;
+
+    border-radius: 25px;
+    background: transparent;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ===== HOVER ===== */
+nav a:hover {
+    color: #e686ac;
+    background: #f8d7e9;
+}
+
+/* ===== ACTIVE ===== */
+nav a:active {
+    background: #f3b9d6;
+}
+/* =================================
+  3. FULL PAGE LAYOUT
+================================= */
+.home,
+section {
+   width: 100%;
+   height: 100vh;
+   height: 100svh;
+   min-height: 650px;
+   max-width: none;
+   margin: 0;
+   border-radius: 0;
+   box-shadow: none;
+   position: relative;
+   overflow: hidden;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   padding: 100px 35px 50px;
+   scroll-snap-align: start;
+   scroll-snap-stop: always;
+}
+/* =================================
+  4. HOME
+================================= */
+.home {
+   text-align: center;
+   background:
+       radial-gradient(circle at 10% 20%, #ffffff 0 5%, transparent 5.5%),
+       radial-gradient(circle at 90% 75%, #ffffff 0 4%, transparent 4.5%),
+       linear-gradient(135deg, #ffe1ef, #f4e4ff, #e3e9ff);
+}
+.home::before {
+   position: absolute;
+   top: 22%;
+   left: 9%;
+   color: #e99bc7;
+   font-size: 65px;
+   transform: rotate(-15deg);
+   opacity: 0.7;
+}
+.home::after {
+   position: absolute;
+   right: 12%;
+   top: 25%;
+   font-size: 55px;
+   color: #d5a4e8;
+   animation: sparkle 3s infinite;
+}
+.welcome {
+   display: inline-block;
+   background: white;
+   color: #bd78a7;
+   padding: 8px 22px;
+   border-radius: 30px;
+   font-size: 12px;
+   letter-spacing: 2px;
+   box-shadow: 0 4px 15px #e9c6df;
+}
+.home h2 {
+   font-size: 34px;
+   color: #bc78aa;
+   margin: 15px 0 5px;
+}
+.my-name {
+   font-size: 42px;
+   color: #865c98;
+   margin: 5px 0 12px;
+   text-shadow: 2px 3px 0 white;
+}
+.heart {
+   display: inline-block;
+   color: #f28bb8;
+   animation: heartbeat 1.2s infinite;
+}
+.intro {
+   font-size: 15px;
+   line-height: 2;
+   color: #765f7e;
+   max-width: 550px;
+}
+/* =================================
+  5. PROFILE PHOTO
+================================= */
+.profile-photo {
+   width: 220px;
+   height: 220px;
+   margin: 25px auto;
+   padding: 0px;
+   border: 5px solid white;
+   border-radius: 10%;
+   box-shadow: 0 7px 25px #d9b4d5;
+   overflow: hidden;
+   box-sizing: border-box;
+   
+   display: block;
+   transform: none;
+   clip-path: circle(50%);
+}
+.profile-photo img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   object-position: center;
+   border-radius: 50%;
+   display: block;
+   transform: none;
+}
+/* =================================
+  6. STICKERS
+================================= */
+.floating-stickers {
+   display: flex;
+   justify-content: center;
+   gap: 25px;
+   margin: 10px 0;
+}
+.sticker {
+   display: inline-block;
+   font-size: 30px;
+   animation: bounce 2s ease-in-out infinite;
+}
+.sticker2 { animation-delay: .3s; }
+.sticker3 { animation-delay: .6s; }
+.sticker4 { animation-delay: .9s; }
+.sticker5 { animation-delay: 1.2s; }
+/* =================================
+  7. PROFILE TAGS
+================================= */
+.profile-tags {
+   display: flex;
+   justify-content: center;
+   flex-wrap: wrap;
+   gap: 10px;
+   margin: 17px 0;
+}
+.profile-tags span {
+   background: rgba(255,255,255,.9);
+   color: #926c9d;
+   padding: 8px 17px;
+   border-radius: 25px;
+   font-size: 12px;
+   box-shadow: 0 3px 10px rgba(180,130,170,.12);
+}
+/* =================================
+  8. BUTTONS
+================================= */
+.home-buttons {
+   display: flex;
+   justify-content: center;
+   flex-wrap: wrap;
+   gap: 13px;
+   margin: 20px 0;
+}
+.cute-btn {
+   display: inline-block;
+   padding: 12px 25px;
+   background: #d98cba;
+   color: white;
+   border-radius: 30px;
+   box-shadow: 0 5px 12px #d9b4d5;
+   transition: .3s;
+}
+.cute-btn:hover {
+   transform: translateY(-5px);
+   background: #bd78aa;
+}
+.btn-light {
+   background: white;
+   color: #a16fa8;
+}
+/* =================================
+  9. SECTION TITLES
+================================= */
+section h2 {
+   text-align: center;
+   color: #c77da8;
+   font-size: 32px;
+   margin-bottom: 28px;
+   position: relative;
+   z-index: 2;
+}
+section h2::after {
+   content: "";
+   display: block;
+   font-size: 16px;
+   color: #e9a4cb;
+   letter-spacing: 8px;
+   margin-top: 5px;
+}
+section p {
+   font-size: 15px;
+   line-height: 2;
+}
+/* Decorative corner stars */
+section::before {
+   content: "";
+   position: absolute;
+   top: 12%;
+   left: 7%;
+   color: rgba(220,150,190,.5);
+   font-size: 55px;
+}
+section::after {
+   content: "";
+   position: absolute;
+   right: 8%;
+   bottom: 12%;
+   color: rgba(180,150,220,.6);
+   font-size: 65px;
+}
+/* =================================
+  10. ABOUT
+================================= */
+#about {
+   background: linear-gradient(135deg, #fff0f6, #ffe3f0);
+}
+#about p {
+   text-align: center;
+   max-width: 650px;
+}
+#about .profile-tags span {
+   border: 1px solid #f6d4e5;
+}
+/* =================================
+  11. SKILLS
+================================= */
+
+/* ==========================
+   MY LIFE IN JAPAN
+========================== */
+
+#skills.japan-life-page {
+    min-height: 100vh;
+    height: auto;
+    padding: 20px 30px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #fff5fa,
+        #f4edff,
+        #edf6ff
+    );
+
+    text-align: center;
+}
+
+/* TIÊU ĐỀ */
+
+.life-heading {
+    margin-bottom: 15px;
+}
+
+.life-heading p {
+    font-size: 11px;
+    color: #b88aa5;
+    letter-spacing: 2px;
+}
+
+.life-heading h1 {
+    font-size: 30px;
+    color: #a65d8d;
+    margin: 5px 0;
+}
+
+.life-heading span {
+    font-size: 13px;
+    color: #a987a0;
+}
+
+/* BỐ CỤC 4 Ô */
+
+.life-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+    width: 100%;
+    max-width: 800px;
+}
+
+/* THIẾT KẾ TỪNG Ô */
+
+.life-box {
+    padding: 12px 15px;
+    box-sizing: border-box;
+
+    border: 2px solid #f0dbe8;
+    border-radius: 20px;
+
+    box-shadow: 0 6px 15px
+        rgba(183, 126, 164, 0.12);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* MÀU PASTEL */
+
+.life-school {
+    background: #fff0f5;
+}
+
+.life-daily {
+    background: #f4ecff;
+}
+
+.life-culture {
+    background: #fff1e8;
+}
+
+.life-memory {
+    background: #edf5ff;
+}
+
+/* BIỂU TƯỢNG */
+
+.life-icon {
+    font-size: 28px;
+    margin-bottom: 4px;
+}
+
+/* NỘI DUNG */
+
+.life-box h2 {
+    font-size: 18px;
+    color: #a65d8d;
+    margin: 4px 0;
+}
+
+.life-box h3 {
+    font-size: 12px;
+    color: #b185a4;
+    margin-bottom: 8px;
+}
+
+.life-box p {
+    font-size: 14px;
+    color: #806b81;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* HIỆU ỨNG NHẤP NHÔ */
+
+.life-box:hover {
+    transform: translateY(-7px);
+
+    box-shadow: 0 12px 25px
+        rgba(183, 126, 164, 0.22);
+}
+
+/* CÂU NÓI CUỐI TRANG */
+
+.life-footer {
+    margin-top: 15px;
+    padding: 10px 25px;
+
+    background: #fce8f2;
+    border-radius: 25px;
+
+    font-size: 13px;
+    color: #a65d8d;
+}
+
+/* ĐIỆN THOẠI */
+
+@media (max-width: 700px) {
+
+    #skills.japan-life-page {
+        padding: 30px 15px;
+    }
+
+    .life-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+  12. HOBBY
+================================= */
+
+/* ==========================
+   MY HAPPY LITTLE WORLD
+========================== */
+
+#hobby.hobby-page {
+    position: relative;
+    min-height: 100vh;
+    height: auto;
+    box-sizing: border-box;
+    padding: 20px 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #fff0f6,
+        #f4eaff,
+        #eaf7ff,
+        #fff4df
+    );
+
+    text-align: center;
+    isolation: isolate;
+}
+
+/* TIÊU ĐỀ */
+
+.hobby-heading {
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+}
+
+.hobby-heading p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #bd88a5;
+}
+
+.hobby-heading h1 {
+    font-size: 32px;
+    color: #ad6798;
+    margin: 5px 0;
+}
+
+.hobby-heading span {
+    font-size: 14px;
+    color: #a8879d;
+}
+
+/* BỐ CỤC 6 BIỂU TƯỢNG */
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px 35px;
+
+    width: 100%;
+    max-width: 750px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.hobby-item {
+    position: relative;
+    min-width: 0;
+    cursor: pointer;
+}
+
+/* HÌNH TRÒN */
+
+.hobby-circle {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 4px solid white;
+    border-radius: 50%;
+
+    box-shadow: 0 6px 18px #e2cddd;
+
+    transition: transform 0.3s ease;
+}
+
+.hobby-circle span {
+    display: inline-block;
+    font-size: 43px;
+}
+
+/* MÀU CỦA TỪNG BIỂU TƯỢNG */
+
+.hobby-camera .hobby-circle {
+    background: #f9dbe8;
+}
+
+.hobby-shopping .hobby-circle {
+    background: #e8defa;
+}
+
+.hobby-pet .hobby-circle {
+    background: #f9e5cb;
+}
+
+.hobby-cooking .hobby-circle {
+    background: #e0f1df;
+}
+
+.hobby-anime .hobby-circle {
+    background: #dcecfb;
+}
+
+.hobby-happy .hobby-circle {
+    background: #f8dcec;
+}
+
+/* CHỮ */
+
+.hobby-item h2 {
+    font-size: 17px;
+    color: #a65d8d;
+    margin: 4px 0;
+}
+
+.hobby-item p {
+    font-size: 12px;
+    color: #a8879d;
+    margin: 0;
+}
+
+/* TẠO BỐ CỤC HƠI LỆCH NHAU */
+
+.hobby-item:nth-child(2),
+.hobby-item:nth-child(5) {
+    transform: translateY(10px);
+}
+
+/* ===== HOBBY MESSAGE ===== */
+
+.hobby-message {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+
+    width: 175px;
+    padding: 12px;
+
+    background: #ffffff;
+    border: 2px solid #f2d5e5;
+    border-radius: 15px;
+
+    color: #806b81;
+    font-size: 13px;
+    line-height: 1.6;
+
+    box-shadow: 0 5px 15px #e8ccdf;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translate(-50%, 10px);
+
+    transition: 0.3s ease;
+    z-index: 10;
+}
+
+.hobby-item:hover,
+.hobby-item:focus {
+    z-index: 20;
+}
+
+.hobby-item:hover .hobby-message,
+.hobby-item:focus .hobby-message {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* ==========================
+   HOBBY ANIMATIONS
+========================== */
+
+/* CHỤP ẢNH - ĐÈN FLASH */
+
+.hobby-camera:hover .hobby-circle {
+    animation: cameraFlash 0.7s ease;
+}
+
+@keyframes cameraFlash {
+    0%, 100% {
+        filter: brightness(1);
+    }
+
+    40% {
+        filter: brightness(2.5);
+    }
+}
+
+/* MUA SẮM - LẮC SANG HAI BÊN */
+
+.hobby-shopping:hover .hobby-circle span {
+    animation: shoppingShake 0.6s infinite;
+}
+
+@keyframes shoppingShake {
+    0%, 100% {
+        transform: rotate(-12deg);
+    }
+
+    50% {
+        transform: rotate(12deg);
+    }
+}
+
+/* THÚ CƯNG - DẤU CHÂN XUẤT HIỆN */
+
+.hobby-pet .hobby-circle::after {
+    content: "\1F43E";
+    position: absolute;
+    top: -10px;
+    right: -15px;
+    font-size: 25px;
+    opacity: 0;
+}
+
+.hobby-pet:hover .hobby-circle::after {
+    animation: pawAppear 1s infinite;
+}
+
+@keyframes pawAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+
+/* NẤU ĂN - NẢY LÊN XUỐNG */
+
+.hobby-cooking:hover .hobby-circle span {
+    animation: cookingBounce 0.6s infinite;
+}
+
+@keyframes cookingBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* ANIME - NGÔI SAO LẤP LÁNH */
+
+.hobby-anime .hobby-circle::after {
+    content: "\2728";
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    font-size: 30px;
+    opacity: 0;
+}
+
+.hobby-anime:hover .hobby-circle::after {
+    animation: animeSparkle 0.8s infinite;
+}
+
+@keyframes animeSparkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* HAPPY TIME - TRÁI TIM BAY LÊN */
+
+.hobby-happy .hobby-circle::after {
+    content: "\1F497";
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 26px;
+    opacity: 0;
+}
+
+.hobby-happy:hover .hobby-circle::after {
+    animation: heartFly 1.2s infinite;
+}
+
+@keyframes heartFly {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-45px);
+    }
+}
+
+/* ===== FLOATING DECORATION ===== */
+
+.hobby-decoration {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hobby-decoration span {
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.55;
+
+    animation: hobbyFloat 4s ease-in-out infinite;
+}
+
+.hobby-decoration span:nth-child(1) {
+    top: 12%;
+    left: 8%;
+}
+
+.hobby-decoration span:nth-child(2) {
+    top: 18%;
+    right: 10%;
+    animation-delay: 0.5s;
+}
+
+.hobby-decoration span:nth-child(3) {
+    top: 48%;
+    left: 6%;
+    animation-delay: 1s;
+}
+
+.hobby-decoration span:nth-child(4) {
+    top: 50%;
+    right: 7%;
+    animation-delay: 1.5s;
+}
+
+.hobby-decoration span:nth-child(5) {
+    bottom: 12%;
+    left: 12%;
+    animation-delay: 2s;
+}
+
+.hobby-decoration span:nth-child(6) {
+    bottom: 10%;
+    right: 12%;
+    animation-delay: 2.5s;
+}
+
+@keyframes hobbyFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+
+/* ===== MY HAPPINESS LETTER ===== */
+
+.hobby-letter {
+    position: relative;
+    z-index: 1;
+
+    margin-top: 25px;
+    padding: 12px 30px;
+
+    background: #fffdfd;
+    border: 2px dashed #edc6dd;
+    border-radius: 20px;
+
+    box-shadow: 0 5px 15px #e8d2e2;
+}
+
+.hobby-letter h2 {
+    font-size: 18px;
+    color: #b6759e;
+    margin: 0 0 7px;
+}
+
+.hobby-letter p {
+    font-size: 14px;
+    color: #806b81;
+    margin: 5px 0;
+}
+
+.hobby-letter span {
+    font-size: 12px;
+    color: #bb88a5;
+}
+
+/* ===== MÀN HÌNH THẤP ===== */
+
+@media (max-height: 700px) {
+    .hobby-circle {
+        width: 75px;
+        height: 75px;
+    }
+
+    .hobby-circle span {
+        font-size: 32px;
+    }
+
+    .hobby-grid {
+        gap: 10px 25px;
+    }
+
+    .hobby-heading {
+        margin-bottom: 10px;
+    }
+
+    .hobby-letter {
+        margin-top: 15px;
+    }
+}
+
+/* ===== ĐIỆN THOẠI ===== */
+
+@media (max-width: 600px) {
+    #hobby.hobby-page {
+        padding: 30px 15px;
+    }
+
+    .hobby-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 10px;
+    }
+
+    .hobby-item:nth-child(2),
+    .hobby-item:nth-child(5) {
+        transform: none;
+    }
+
+    .hobby-message {
+        width: 130px;
+        font-size: 12px;
+    }
+
+    .hobby-item h2 {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #hobby *,
+    #hobby *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/*==================================
+ 14. Ước mơ===============*/
+
+
+/* ==========================
+   MY FUTURE DREAM
+========================== */
+
+#dream.dream-page {
+    position: relative;
+    min-height: 100vh;
+    height: auto;
+    padding: 20px 35px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #fff0f6,
+        #f5edff,
+        #fff8eb
+    );
+
+    text-align: center;
+    isolation: isolate;
+}
+
+
+/* ==========================
+   1. TIÊU ĐỀ
+========================== */
+
+.dream-heading {
+    margin-bottom: 15px;
+}
+
+.dream-heading p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #b587a7;
+    margin: 0;
+}
+
+.dream-heading h1 {
+    font-size: 32px;
+    color: #a65d8d;
+    margin: 5px 0;
+}
+
+.dream-heading span {
+    font-size: 13px;
+    color: #aa809e;
+}
+
+
+/* ==========================
+   2. BỐ CỤC NGANG
+========================== */
+
+.dream-main {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    align-items: center;
+
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.dream-left {
+    min-width: 0;
+    padding: 10px;
+}
+
+
+/* ==========================
+   3. LAPTOP
+========================== */
+
+.dream-laptop {
+    width: 240px;
+    max-width: 85%;
+    margin: 10px auto 20px;
+
+    animation: dreamFloat 4s ease-in-out infinite;
+}
+
+.dream-screen {
+    padding: 12px;
+    background: white;
+
+    border: 7px solid #c79bbd;
+    border-radius: 13px;
+
+    box-shadow: 0 8px 20px #e1c6da;
+    text-align: left;
+}
+
+/* BA CHẤM TRÊN MÀN HÌNH */
+
+.dream-dots {
+    display: flex;
+    gap: 5px;
+
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1dce9;
+}
+
+.dream-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #efa6bc;
+}
+
+.dream-dots span:nth-child(2) {
+    background: #f3d28e;
+}
+
+.dream-dots span:nth-child(3) {
+    background: #a6d5bb;
+}
+
+/* DÒNG CODE TRÊN LAPTOP */
+
+.dream-code {
+    width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+
+    font-family: monospace;
+    font-size: 11px;
+    color: #a76b9d;
+
+    margin: 10px 0;
+
+    animation: dreamTyping 5s steps(25) infinite;
+}
+
+.dream-code:nth-child(3) {
+    color: #8b79b4;
+    animation-delay: 0.4s;
+}
+
+.dream-code:nth-child(4) {
+    color: #659b91;
+    animation-delay: 0.8s;
+}
+
+/* ĐẾ LAPTOP */
+
+.dream-laptop-base {
+    width: 112%;
+    height: 12px;
+    margin-left: -6%;
+
+    background: #c79bbd;
+    border-radius: 2px 2px 15px 15px;
+}
+
+/* LAPTOP BAY NHẸ */
+
+@keyframes dreamFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* HIỆU ỨNG GÕ CODE */
+
+@keyframes dreamTyping {
+    0% {
+        width: 0;
+    }
+
+    65%, 100% {
+        width: 100%;
+    }
+}
+
+
+/* ==========================
+   4. NGHỀ NGHIỆP MƠ ƯỚC
+========================== */
+
+.dream-left h2 {
+    font-size: 26px;
+    color: #a65d8d;
+    margin: 8px 0;
+}
+
+.dream-job {
+    font-size: 14px;
+    color: #aa809e;
+    margin: 0;
+}
+
+/* THẺ CÔNG NGHỆ */
+
+.dream-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.dream-tags span {
+    padding: 7px 13px;
+    border-radius: 25px;
+
+    font-size: 12px;
+    font-weight: bold;
+    color: #906d8b;
+
+    background: #f4dce9;
+    box-shadow: 0 3px 8px #e6cfdf;
+
+    transition: transform 0.3s ease;
+}
+
+.dream-tags span:nth-child(2) {
+    background: #e8ddfa;
+}
+
+.dream-tags span:nth-child(3) {
+    background: #faebc9;
+}
+
+.dream-tags span:nth-child(4) {
+    background: #dcecf7;
+}
+
+.dream-tags span:hover {
+    transform: translateY(-7px) rotate(-5deg);
+}
+
+.dream-slogan {
+    font-size: 12px;
+    color: #b587a7;
+}
+
+
+/* ==========================
+   5. BỨC THƯ BÊN PHẢI
+========================== */
+
+.dream-letter {
+    min-width: 0;
+    padding: 20px 25px;
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border: 2px dashed #e9c6dd;
+    border-radius: 25px;
+
+    box-shadow: 0 7px 20px
+        rgba(183, 126, 164, 0.15);
+
+    text-align: left;
+}
+
+.dream-letter h2 {
+    font-size: 20px;
+    color: #b6759e;
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+.dream-letter h3 {
+    font-size: 17px;
+    color: #a65d8d;
+    text-align: center;
+
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+.dream-letter p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #806b81;
+
+    margin: 8px 0;
+}
+
+
+/* ==========================
+   6. HÀNH TRÌNH PHÁT TRIỂN
+========================== */
+
+.dream-road {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: 450px;
+
+    margin: 18px auto;
+}
+
+/* ĐƯỜNG NỐI */
+
+.dream-road::before {
+    content: "";
+
+    position: absolute;
+    top: 24px;
+    left: 16%;
+    right: 16%;
+
+    border-top: 2px dashed #d5a9c9;
+}
+
+.dream-step {
+    position: relative;
+    flex: 1;
+    text-align: center;
+}
+
+.dream-step-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto 5px;
+
+    background: #f3dce9;
+    border: 3px solid white;
+    border-radius: 50%;
+
+    font-size: 25px;
+
+    box-shadow: 0 4px 10px #e4cddd;
+
+    transition: transform 0.3s ease;
+}
+
+.dream-step:nth-child(1) .dream-step-icon {
+    background: #e2f2df;
+}
+
+.dream-step:nth-child(2) .dream-step-icon {
+    background: #e7def8;
+}
+
+.dream-step:nth-child(3) .dream-step-icon {
+    background: #f9dce9;
+}
+
+.dream-step:hover .dream-step-icon {
+    transform: scale(1.2) rotate(8deg);
+}
+
+.dream-step h3 {
+    font-size: 14px;
+    color: #a65d8d;
+    margin: 4px 0;
+}
+
+.dream-step p {
+    font-size: 11px;
+    color: #a8879d;
+    margin: 0;
+}
+
+
+/* ==========================
+   7. LỜI KẾT
+========================== */
+
+.dream-ending {
+    position: relative;
+    z-index: 1;
+}
+
+.dream-ending h2 {
+    font-size: 22px;
+    color: #a65d8d;
+    margin: 0 0 5px;
+}
+
+.dream-ending p {
+    font-size: 13px;
+    color: #b58aa6;
+    margin: 0 0 12px;
+}
+
+.dream-ending span {
+    font-size: 12px;
+    color: #b587a7;
+}
+
+
+/* ==========================
+   8. STICKER TRANG TRÍ
+========================== */
+
+.dream-decoration {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.dream-decoration span {
+    position: absolute;
+    font-size: 30px;
+    color: #d6a0c2;
+
+    animation: dreamTwinkle 3s ease-in-out infinite;
+}
+
+.dream-decoration span:nth-child(1) {
+    top: 10%;
+    left: 7%;
+}
+
+.dream-decoration span:nth-child(2) {
+    top: 13%;
+    right: 8%;
+    animation-delay: 0.5s;
+}
+
+.dream-decoration span:nth-child(3) {
+    top: 45%;
+    left: 3%;
+    animation-delay: 1s;
+}
+
+.dream-decoration span:nth-child(4) {
+    top: 55%;
+    right: 3%;
+    animation-delay: 1.5s;
+}
+
+.dream-decoration span:nth-child(5) {
+    bottom: 10%;
+    left: 10%;
+    animation-delay: 2s;
+}
+
+.dream-decoration span:nth-child(6) {
+    bottom: 8%;
+    right: 12%;
+    animation-delay: 2.5s;
+}
+
+@keyframes dreamTwinkle {
+    0%, 100% {
+        opacity: 0.8;
+        transform: scale(1) rotate(0);
+    }
+
+    50% {
+        opacity: 0.3;
+        transform: scale(0.7) rotate(25deg);
+    }
+}
+
+
+/* ==========================
+   9. MÀN HÌNH MÁY TÍNH THẤP
+========================== */
+
+@media (max-height: 750px) {
+
+    #dream.dream-page {
+        padding: 12px 25px;
+    }
+
+    .dream-heading {
+        margin-bottom: 10px;
+    }
+
+    .dream-heading h1 {
+        font-size: 27px;
+    }
+
+    .dream-laptop {
+        width: 210px;
+        margin-bottom: 12px;
+    }
+
+    .dream-letter {
+        padding: 14px 20px;
+    }
+
+    .dream-letter h2 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .dream-letter h3 {
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .dream-letter p {
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 6px 0;
+    }
+
+    .dream-road {
+        margin: 12px auto;
+    }
+
+    .dream-ending h2 {
+        font-size: 18px;
+    }
+}
+
+
+/* ==========================
+   10. ĐIỆN THOẠI
+========================== */
+
+@media (max-width: 700px) {
+
+    #dream.dream-page {
+        padding: 30px 15px;
+        height: auto;
+    }
+
+    .dream-main {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dream-letter {
+        padding: 18px;
+    }
+
+    .dream-left h2 {
+        font-size: 23px;
+    }
+
+    .dream-ending h2 {
+        font-size: 18px;
+    }
+}
+
+
+/* GIẢM CHUYỂN ĐỘNG NẾU CẦN */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #dream *,
+    #dream *::before,
+    #dream *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .dream-code {
+        width: 100%;
+    }
+}
+
+/* =================================
+  14. SCROLL TEXT
+================================= */
+.scroll-text {
+   color: #a47eae;
+   font-size: 11px;
+   letter-spacing: 3px;
+   margin-top: 20px;
+   animation: float 2s infinite;
+}
+/* =================================
+  15. FOOTER
+================================= */
+footer {
+   text-align: center;
+   padding: 20px;
+   background: #f8e5f1;
+   color: #9875a0;
+   font-size: 13px;
+}
+/* =================================
+  16. ANIMATIONS
+================================= */
+@keyframes bounce {
+   0%, 100% {
+       transform: translateY(0) rotate(0);
+   }
+   50% {
+       transform: translateY(-12px) rotate(8deg);
+   }
+}
+@keyframes heartbeat {
+   0%, 100% {
+       transform: scale(1);
+   }
+   50% {
+       transform: scale(1.25);
+   }
+}
+@keyframes sparkle {
+   0%, 100% {
+       opacity: .5;
+       transform: scale(.8) rotate(0);
+   }
+   50% {
+       opacity: 1;
+       transform: scale(1.2) rotate(20deg);
+   }
+}
+@keyframes float {
+   0%, 100% {
+       transform: translateY(0);
+   }
+   50% {
+       transform: translateY(-6px);
+   }
+}
+/* =================================
+  17. PAGE TRANSITION
+================================= */
+@supports (animation-timeline: view()) {
+   .home,
+   section {
+       animation: page-appear linear both;
+       animation-timeline: view();
+       animation-range: entry 0% entry 45%;
+   }
+}
+@keyframes page-appear {
+   from {
+       opacity: .55;
+       transform: translateY(25px);
+   }
+   to {
+       opacity: 1;
+       transform: translateY(0);
+   }
+}
+/* =================================
+  18. MOBILE RESPONSIVE
+================================= */
+@media (max-width: 600px) {
+   header {
+       padding: 12px 10px;
+   }
+   header h1 {
+       font-size: 19px;
+   }
+   nav {
+       gap: 12px;
+   }
+   nav a {
+       font-size: 11px;
+   }
+   .home,
+   section {
+       min-height: 100svh;
+       padding: 110px 18px 35px;
+   }
+   .home h2 {
+       font-size: 27px;
+   }
+   .my-name {
+       font-size: 31px;
+   }
+   .intro {
+       font-size: 13px;
+   }
+   .profile-photo {
+       width: 220px;
+       height: 220px;
+   }
+   .sticker {
+       font-size: 24px;
+   }
+   section h2 {
+       font-size: 25px;
+   }
+   .skill-list {
+       gap: 12px;
+   }
+   .skill-list span {
+       min-width: 105px;
+       padding: 14px;
+       font-size: 13px;
+   }
+   .home::before {
+       font-size: 40px;
+   }
+   .home::after {
+       font-size: 35px;
+   }
+}
+/* NEW CONTENT CARDS */
+
+.section-label {
+
+    display: inline-block;
+
+    color: #c77da8;
+
+    background: white;
+
+    border-radius: 30px;
+
+    padding: 7px 20px;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+
+}
+
+.info-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    width: 100%;
+
+    max-width: 650px;
+
+}
+
+.info-card {
+
+    background: rgba(255,255,255,.9);
+
+    border: 2px solid #fff;
+
+    border-radius: 23px;
+
+    padding: 18px;
+
+    text-align: center;
+
+    box-shadow: 0 6px 18px rgba(190,130,180,.13);
+
+    transition: .3s;
+
+}
+
+.info-card:hover {
+
+    transform: translateY(-6px);
+
+}
+
+.info-card span {
+
+    font-size: 30px;
+
+}
+
+.info-card h3 {
+
+    color: #bd78aa;
+
+    font-size: 16px;
+
+    margin: 5px 0;
+
+}
+
+.info-card p {
+
+    font-size: 13px;
+
+}
+
+.about-text {
+
+    margin-top: 20px;
+
+}
+
+@media (max-width: 600px) {
+
+    .info-grid {
+
+        gap: 10px;
+
+    }
+
+    .info-card {
+
+        padding: 12px 8px;
+
+    }
+
+}
+body{
+   background-color: #c77da8 !important;
+}
+/* HOME - LEFT PHOTO, RIGHT TEXT */
+
+.home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.home-content {
+    display: grid !important;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 50px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+}
+
+.home-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-left .profile-photo {
+    width: 380px;
+    height: 380px;
+    margin: 20px auto;
+    transform: translateY(-40px);
+}
+
+.home-right {
+    text-align: left;
+}
+
+.home-right .my-name {
+    font-size: 38px;
+    line-height: 1.4;
+}
+
+.home-right .intro {
+    font-size: 17px;
+    margin: 15px 0;
+}
+
+.home-right .profile-tags {
+    justify-content: flex-start;
+}
+
+.home-right .scroll-text {
+    text-align: left;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .home-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .home-left .profile-photo {
+        width: 230px;
+        height: 230px;
+    }
+
+    .home-right {
+        text-align: center;
+    }
+
+    .home-right .profile-tags {
+        justify-content: center;
+    }
+
+    .home-right .scroll-text {
+        text-align: center;
+    }
+}
+/* WELCOME BOX - CENTER UNDER STICKERS */
+
+.home-left .welcome {
+    position: absolute;
+    top: 1%;
+    left: 65%;
+    transform: translateX(-50%);
+    margin: 0;
+    z-index: 10;
+    white-space: nowrap;
+    font-size: medium;
+    padding: 17px 30px;
+    letter-spacing: 3px;
+}
+
+/* Move main content lower */
+.home-content {
+    margin-top: 100px;
+}
+
+/* Keep stickers above welcome */
+.home .floating-stickers {
+   position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    font-size: 35px;
+    z-index: 20;
+}
+/* ===== FULL PAGE SCROLL ===== */
+
+.home,
+section {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* Trang HOME */
+.home {
+    position: relative;
+}
+
+/* Các trang nội dung */
+section {
+    box-sizing: border-box;
+    padding: 80px 40px;
+}
+/* ===== ABOUT ME STICKERS ===== */
+
+#about .floating-stickers {
+    position: static;
+    transform: none;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+
+    width: 100%;
+    margin: 0 auto 25px;
+
+    font-size: 32px;
+    z-index: auto;
+}
+
+/* ===== ABOUT ME ===== */
+
+#about.about-page {
+    min-height: 100vh;
+    height: auto;
+    box-sizing: border-box;
+    padding: 65px 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #fff8fc,
+        #fceaf4,
+        #f4edff
+    );
+
+    text-align: center;
+}
+
+/* TIÊU ĐỀ */
+.about-heading {
+    margin-bottom: 25px;
+}
+
+.about-small-title {
+    font-size: 13px;
+    color: #bd88a5;
+    letter-spacing: 2px;
+}
+
+.about-heading h1 {
+    font-size: 38px;
+    color: #a65d8d;
+    margin: 10px 0;
+}
+
+.about-subtitle {
+    font-size: 16px;
+    color: #aa85a0;
+}
+
+/* BỐ CỤC 4 Ô */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+
+    width: 100%;
+    max-width: 900px;
+}
+
+/* THIẾT KẾ CHUNG */
+.about-box {
+    min-height: 185px;
+    padding: 20px;
+    box-sizing: border-box;
+
+    border: 2px solid #f1dce9;
+    border-radius: 25px;
+
+    box-shadow: 0 7px 20px
+        rgba(183, 126, 164, 0.12);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* MÀU RIÊNG TỪNG Ô */
+.box-profile {
+    background: #fff0f5;
+}
+
+.box-personality {
+    background: #f6edff;
+}
+
+.box-favorites {
+    background: #fff1eb;
+}
+
+.box-it {
+    background: #edf5ff;
+}
+
+/* STICKER */
+.about-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+/* CHỮ */
+.about-box h2 {
+    color: #a65d8d;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.about-box h3 {
+    color: #b185a4;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.about-box p {
+    color: #806b81;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 3px 0;
+}
+
+/* HIỆU ỨNG KHI DI CHUỘT */
+.about-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 28px
+        rgba(183, 126, 164, 0.22);
+}
+
+
+/* ĐIỆN THOẠI */
+@media (max-width: 700px) {
+    #about.about-page {
+        padding: 60px 18px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .about-heading h1 {
+        font-size: 30px;
+    }
+
+    .about-box {
+        min-height: auto;
+    }
+}
+
+/* ===== ABOUT ME - COMPACT ===== */
+
+#about.about-page {
+    height: 100vh;
+    min-height: 0;
+    padding: 20px 30px;
+    box-sizing: border-box;
+    gap: 0;
+}
+
+/* Thu nhỏ tiêu đề */
+#about .about-heading {
+    margin-bottom: 15px;
+}
+
+#about .about-small-title {
+    font-size: 11px;
+    margin-bottom: 3px;
+}
+
+#about .about-heading h1 {
+    font-size: 30px;
+    margin: 5px 0;
+}
+
+#about .about-subtitle {
+    font-size: 13px;
+}
+
+/* Thu nhỏ khoảng cách 4 ô */
+#about .about-grid {
+    max-width: 800px;
+    gap: 12px;
+}
+
+/* Thu nhỏ từng ô */
+#about .about-box {
+    min-height: 0;
+    padding: 12px 15px;
+    border-radius: 20px;
+}
+
+/* Sticker */
+#about .about-icon {
+    font-size: 25px;
+    margin-bottom: 3px;
+}
+
+/* Tiêu đề trong ô */
+#about .about-box h2 {
+    font-size: 18px;
+    margin: 3px 0;
+}
+
+#about .about-box h3 {
+    font-size: 12px;
+    margin: 3px 0 7px;
+}
+
+/* Nội dung */
+#about .about-box p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 2px 0;
+}
+
+
+
+/* Màn hình thấp hoặc điện thoại */
+@media (max-height: 650px) {
+    #about.about-page {
+        height: auto;
+        min-height: 100vh;
+    }
+}
+
+@media (max-width: 700px) {
+    #about.about-page {
+        height: auto;
+        min-height: 100vh;
+        padding: 35px 15px;
+    }
+
+    #about .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================
+   DREAM - FIX SCREEN SIZE
+========================== */
+
+@media (min-width: 701px) {
+
+    #dream.dream-page {
+        height: 100vh;
+        min-height: 100vh;
+        padding: 10px 30px;
+        gap: 0;
+        box-sizing: border-box;
+    }
+
+    /* TIÊU ĐỀ */
+
+    .dream-heading {
+        margin-bottom: 8px;
+    }
+
+    .dream-heading h1 {
+        font-size: 26px;
+        margin: 3px 0;
+    }
+
+    .dream-heading p {
+        font-size: 10px;
+    }
+
+    /* BỐ CỤC NGANG */
+
+    .dream-main {
+        grid-template-columns: 35% 1fr;
+        max-width: 1200px;
+        gap: 25px;
+    }
+
+    .dream-left {
+        padding: 5px;
+    }
+
+    /* LAPTOP */
+
+    .dream-laptop {
+        width: 200px;
+        margin: 5px auto 10px;
+    }
+
+    .dream-screen {
+        padding: 8px;
+        border-width: 5px;
+    }
+
+    .dream-code {
+        font-size: 10px;
+        margin: 6px 0;
+    }
+
+    .dream-left h2 {
+        font-size: 22px;
+        margin: 5px 0;
+    }
+
+    .dream-tags {
+        margin: 10px 0;
+        gap: 5px;
+    }
+
+    .dream-tags span {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    /* BỨC THƯ */
+
+    .dream-letter {
+        padding: 12px 20px;
+    }
+
+    .dream-letter h2 {
+        font-size: 17px;
+        margin-bottom: 6px;
+    }
+
+    .dream-letter h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+
+    .dream-letter p {
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 5px 0;
+    }
+
+    /* HÀNH TRÌNH */
+
+    .dream-road {
+        margin: 10px auto;
+        max-width: 400px;
+    }
+
+    .dream-road::before {
+        top: 18px;
+    }
+
+    .dream-step-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+
+    .dream-step h3 {
+        font-size: 12px;
+        margin: 2px 0;
+    }
+
+    .dream-step p {
+        font-size: 10px;
+    }
+
+    /* LỜI KẾT */
+
+    .dream-ending h2 {
+        font-size: 18px;
+        margin-bottom: 3px;
+    }
+
+    .dream-ending p {
+        font-size: 11px;
+        margin-bottom: 5px;
+    }
+
+    .dream-ending span {
+        font-size: 10px;
+    }
+}
